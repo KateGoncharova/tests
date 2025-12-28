@@ -1,0 +1,14 @@
+/usr/src/app$ cd code-user
+/usr/src/app/code-user$ echo "Hello, Hexlet!" > hexlet.txt                     echo "Hello, Hexlet!" > hexlet.txt
+/usr/src/app/code-user$ git add hexlet.txt
+/usr/src/app/code-user$ git commit -m "Добавил файл hexlet.txt с приветствием" git commit -m "Добавил файл hexlet.txt с приветствием"
+[main e07d45d] Добавил файл hexlet.txt с приветствием
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hexlet.txt
+/usr/src/app/code-user$ echo "<h1>Мама, я коммичу</h1>" > index.html           echo "<h1>Мама, я коммичу</h1>" > index.html
+/usr/src/app/code-user$ git add index.html
+/usr/src/app/code-user$ git commit -m "Добавил файл index.html с заголовком"   git commit -m "Добавил файл index.html с заголовком"
+[main 1dd8c6f] Добавил файл index.html с заголовком
+ 1 file changed, 1 insertion(+)
+ create mode 100644 index.html
+/usr/src/app/code-user$ 
