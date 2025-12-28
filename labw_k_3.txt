@@ -1,0 +1,298 @@
+~ 
+root@controlplane ▶ docker image ls
+REPOSITORY                          TAG       IMAGE ID       CREATED        SIZE
+mysql                               latest    245a6c909dc0   5 months ago   921MB
+alpine                              latest    9234e8fb04c4   5 months ago   8.31MB
+nginx                               latest    2cd1d97f893f   5 months ago   192MB
+ubuntu                              latest    65ae7a6f3544   5 months ago   78.1MB
+redis                               latest    0378d73bea8b   5 months ago   128MB
+nginx                               alpine    d6adbc7fd47e   6 months ago   52.4MB
+postgres                            latest    8663c6099632   6 months ago   438MB
+rotorocloud/webapp-mysql            latest    8f183a7f22c7   4 years ago    56.6MB
+rotorocloud/simple-webapp-rockets   latest    c8ce52347f19   5 years ago    52.6MB
+
+~ 
+root@controlplane ▶ docker pull nginx:latest
+latest: Pulling from library/nginx
+1733a4cd5954: Pull complete 
+5b219a92f92a: Pull complete 
+ee3a09d2248a: Pull complete 
+7382b41547b8: Pull complete 
+9ee60c6c0558: Pull complete 
+114e699da838: Pull complete 
+5b5fa0b64d74: Pull complete 
+Digest: sha256:fb01117203ff38c2f9af91db1a7409459182a37c87cced5cb442d1d8fcc66d19
+Status: Downloaded newer image for nginx:latest
+docker.io/library/nginx:latest
+
+~ took 10s 
+root@controlplane ▶ docker images | grep nginx
+nginx                               latest    576306625d79   2 weeks ago    152MB
+nginx                               <none>    2cd1d97f893f   5 months ago   192MB
+nginx                               alpine    d6adbc7fd47e   6 months ago   52.4MB
+
+~ 
+root@controlplane ▶ cd webapp-rockets
+bash: cd: webapp-rockets: No such file or directory
+
+~ 
+root@controlplane ✗ docker pull nginx:latest
+latest: Pulling from library/nginx
+Digest: sha256:fb01117203ff38c2f9af91db1a7409459182a37c87cced5cb442d1d8fcc66d19
+Status: Image is up to date for nginx:latest
+docker.io/library/nginx:latest
+
+~ 
+root@controlplane ▶ docker images | grep nginx
+nginx                               latest        576306625d79   2 weeks ago    152MB
+nginx                               <none>        2cd1d97f893f   5 months ago   192MB
+nginx                               alpine        d6adbc7fd47e   6 months ago   52.4MB
+nginx                               1.19-alpine   a64a6e03b055   4 years ago    22.6MB
+
+~ 
+root@controlplane ▶ cd webapp-rockets
+
+~/webapp-rockets  🐽 docker-labs  🐍   
+root@controlplane ▶ cat Dockerfile
+FROM python:3.8
+
+RUN pip install flask
+
+COPY . /opt/
+
+EXPOSE 8080
+
+WORKDIR /opt
+
+ENTRYPOINT ["python3", "app.py"]
+
+~/webapp-rockets  🐽 docker-labs  🐍   
+root@controlplane ▶ cd ..
+
+~ 
+root@controlplane ▶ docker build -t webapp-rockets webapp-rockets
+[+] Building 64.4s (5/8)                                                                                               docker:default
+ => [internal] load build definition from Dockerfile                                                                             0.1s
+ => => transferring dockerfile: 151B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/python:3.8                                                                    1.9s
+ => [internal] load .dockerignore                                                                                                0.1s
+ => => transferring context: 2B                                                                                                  0.0s
+ => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c             56.4s
+ => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c              0.1s
+ => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                                 0.0s
+ => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                                 1.1s
+ => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                                 3.9s
+ => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                   0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                   0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                                 1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                               9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                   2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                        9.7s
+[+] Building 64.6s (5/8)                                                                                               docker:default
+ => [internal] load build definition from Dockerfile                                                                             0.1s
+ => => transferring dockerfile: 151B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/python:3.8                                                                    1.9s
+ => [internal] load .dockerignore                                                                                                0.1s
+ => => transferring context: 2B                                                                                                  0.0s
+ => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c             56.4s
+ => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c              0.1s
+ => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                                 0.0s
+ => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                                 1.1s
+ => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                                 3.9s
+ => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                   0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                   0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                                 1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                               9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                   2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                        9.7s
+[+] Building 64.7s (5/8)                                                                                               docker:default
+ => [internal] load build definition from Dockerfile                                                                             0.1s
+ => => transferring dockerfile: 151B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/python:3.8                                                                    1.9s
+ => [internal] load .dockerignore                                                                                                0.1s
+ => => transferring context: 2B                                                                                                  0.0s
+ => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c             56.4s
+ => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c              0.1s
+ => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                                 0.0s
+ => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                                 1.1s
+ => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                                 3.9s
+ => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                   0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                   0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                                 1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                               9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                   2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                        9.7s
+[+] Building 64.8s (5/8)                                                                                               docker:default
+ => [internal] load build definition from Dockerfile                                                                             0.1s
+ => => transferring dockerfile: 151B                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/python:3.8                                                                    1.9s
+ => [internal] load .dockerignore                                                                                                0.1s
+ => => transferring context: 2B                                                                                                  0.0s
+ => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c             56.4s
+ => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c              0.1s
+ => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                                 0.0s
+ => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                                 1.1s
+ => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                                 3.9s
+ => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                   0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                   0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                                 1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                               9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                   2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                        9.7s
+[+] Building 65.0s (5/8)                                                                                             docker:default7 => [internal] load build definition from Dockerfile                                                                           0.1s
+ => => transferring dockerfile: 151B                                                                                           0.0s3 => [internal] load metadata for docker.io/library/python:3.8                                                                  1.9s
+ => [internal] load .dockerignore                                                                                              0.1s4 => => transferring context: 2B                                                                                                0.0s
+ => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c           56.4s7 => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c            0.1s
+ => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                               0.0s2 => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                               1.1s
+ => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                               3.9s0 => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                 0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                 0.0s8 => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                               1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                             9.9s0 => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                 2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                      9.7s1 => => sha256:cc48f13b5f0f44b2e298de83a94a99fe7abdfb3335fe9b7811b8f764abb1a4ac 18.06MB / 18.06MB                               3.7s
+ => => sha256:5a98c896c047f960c5fd29d44fa778899a68e7ebfb6a6a4f2a3fbf7baa902f6a 249B / 249B                                     4.3s0 => => extracting sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343                                      2.4s
+ => => extracting sha256:a173f2aee8e962ea19db1e418ae84a0c9f714[+] Building 65.1s (5/8)                                                                                             docker:defaultf4324ca392050d9e8d580927dd32                            => [internal] load build definition from Dockerfile                                                                           0.1sb6c092bb353f82098b09                                    => => transferring dockerfile: 151B                                                                                           0.0s    2.8s
+ => [internal] load metadata for docker.io/library/python:3.8                                                                  1.9s  => [internal] load build context                      => [internal] load .dockerignore                                                                                              0.1stransferring context: 1.18MB                            => => transferring context: 2B                                                                                                0.0s                                                        => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c           56.4s3.9 MB/s eta 0:00:00                                    => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c            0.1s        
+ => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                               0.0s  => => # Collecting MarkupSafe>=2.0                    => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                               1.1s#   Downloading MarkupSafe-2.1.5-cp38-cp38-manylinux_2_ => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                               3.9sdangerous, click, blinker, Werkzeug, Jinja2, importlib- => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                 0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                 0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                               1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                             9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                 2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                      9.7s
+ => => sha256:cc48f13b5f0f44b2e298de83a94a99fe7abdfb3335fe9b7811b8f764abb1a4ac 18.06MB / 18.06MB                               3.7s
+ => => sha256:5a98c896c047f960c5fd29d44fa778899a68e7ebfb6a6a4f2a3fbf7baa902f6a 249B / 249B                                     4.3s
+ => => extracting sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343                                      2.4s
+ => => extracting sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5                                      9.7s
+ => => extracting sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32                                     27.2s
+ => => extracting sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09                                   [+] Building 65.3s (5/8)                                                                                             docker:default9b7811b8f764abb1a4ac                                    => [internal] load build definition from Dockerfile                                                                           0.1s6a4f2a3fbf7baa902f6a                                    => => transferring dockerfile: 151B                                                                                           0.0s                                                        => [internal] load metadata for docker.io/library/python:3.8                                                                  1.9s                                                        => [internal] load .dockerignore                                                                                              0.1s                                                        => => transferring context: 2B                                                                                                0.0s3.9 MB/s eta 0:00:00                                    => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c           56.4s                                                        => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c            0.1s                                                        => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                               0.0s                                                        => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                               1.1s64.manylinux2014_x86_64.whl (26 kB)                     => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                               3.9ss, click, blinker, Werkzeug, Jinja2, importlib-metadata => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                 0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                 0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                               1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                             9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                 2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                      9.7s
+ => => sha256:cc48f13b5f0f44b2e298de83a94a99fe7abdfb3335fe9b7811b8f764abb1a4ac 18.06MB / 18.06MB                               3.7s
+ => => sha256:5a98c896c047f960c5fd29d44fa778899a68e7ebfb6a6a4f2a3fbf7baa902f6a 249B / 249B                                     4.3s
+ => => extracting sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343                                      2.4s
+ => => extracting sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5                                      9.7s
+ => => extracting sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32                                     27.2s
+ => => extracting sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09                                   [+] Building 65.4s (5/8)                                                                                             docker:default9b7811b8f764abb1a4ac                                    => [internal] load build definition from Dockerfile                                                                           0.1s6a4f2a3fbf7baa902f6a                                    => => transferring dockerfile: 151B                                                                                           0.0s                                                        => [internal] load metadata for docker.io/library/python:3.8                                                                  1.9s                                                        => [internal] load .dockerignore                                                                                              0.1s                                                        => => transferring context: 2B                                                                                                0.0s3.9 MB/s eta 0:00:00                                    => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c           56.4s                                                        => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c            0.1s                                                        => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                               0.0s                                                        => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                               1.1s64.manylinux2014_x86_64.whl (26 kB)                     => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                               3.9ss, click, blinker, Werkzeug, Jinja2, importlib-metadata => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                 0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                 0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                               1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                             9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                 2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                      9.7s
+ => => sha256:cc48f13b5f0f44b2e298de83a94a99fe7abdfb3335fe9b7811b8f764abb1a4ac 18.06MB / 18.06MB                               3.7s
+ => => sha256:5a98c896c047f960c5fd29d44fa778899a68e7ebfb6a6a4f2a3fbf7baa902f6a 249B / 249B                                     4.3s
+ => => extracting sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343                                      2.4s
+ => => extracting sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5                                      9.7s
+ => => extracting sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32                                     27.2s
+ => => extracting sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09                                   [+] Building 65.6s (5/8)                                                                                             docker:default9b7811b8f764abb1a4ac                                    => [internal] load build definition from Dockerfile                                                                           0.1s6a4f2a3fbf7baa902f6a                                    => => transferring dockerfile: 151B                                                                                           0.0s                                                        => [internal] load metadata for docker.io/library/python:3.8                                                                  1.9s                                                        => [internal] load .dockerignore                                                                                              0.1s                                                        => => transferring context: 2B                                                                                                0.0s3.9 MB/s eta 0:00:00                                    => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c           56.4s                                                        => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c            0.1s                                                        => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                               0.0s                                                        => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                               1.1s64.manylinux2014_x86_64.whl (26 kB)                     => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                               3.9ss, click, blinker, Werkzeug, Jinja2, importlib-metadata => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                 0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                 0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                               1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                             9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                 2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                      9.7s
+ => => sha256:cc48f13b5f0f44b2e298de83a94a99fe7abdfb3335fe9b7811b8f764abb1a4ac 18.06MB / 18.06MB                               3.7s
+ => => sha256:5a98c896c047f960c5fd29d44fa778899a68e7ebfb6a6a4f2a3fbf7baa902f6a 249B / 249B                                     4.3s
+ => => extracting sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343                                      2.4s
+ => => extracting sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5                                      9.7s
+ => => extracting sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32                                     27.2s
+ => => extracting sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09                                   [+] Building 65.7s (5/8)                                                                                             docker:default9b7811b8f764abb1a4ac                                    => [internal] load build definition from Dockerfile                                                                           0.1s6a4f2a3fbf7baa902f6a                                    => => transferring dockerfile: 151B                                                                                           0.0s                                                        => [internal] load metadata for docker.io/library/python:3.8                                                                  1.9s                                                        => [internal] load .dockerignore                                                                                              0.1s                                                        => => transferring context: 2B                                                                                                0.0s3.9 MB/s eta 0:00:00                                    => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c           56.4s                                                        => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c            0.1s                                                        => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                               0.0s                                                        => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                               1.1s64.manylinux2014_x86_64.whl (26 kB)                     => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                               3.9ss, click, blinker, Werkzeug, Jinja2, importlib-metadata => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                 0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                 0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                               1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                             9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                 2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                      9.7s
+ => => sha256:cc48f13b5f0f44b2e298de83a94a99fe7abdfb3335fe9b7811b8f764abb1a4ac 18.06MB / 18.06MB                               3.7s
+ => => sha256:5a98c896c047f960c5fd29d44fa778899a68e7ebfb6a6a4f2a3fbf7baa902f6a 249B / 249B                                     4.3s
+ => => extracting sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343                                      2.4s
+ => => extracting sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5                                      9.7s
+ => => extracting sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32                                     27.2s
+ => => extracting sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09                                   [+] Building 65.9s (5/8)                                                                                             docker:default9b7811b8f764abb1a4ac                                    => [internal] load build definition from Dockerfile                                                                           0.1s6a4f2a3fbf7baa902f6a                                    => => transferring dockerfile: 151B                                                                                           0.0s                                                        => [internal] load metadata for docker.io/library/python:3.8                                                                  1.9s                                                        => [internal] load .dockerignore                                                                                              0.1s                                                        => => transferring context: 2B                                                                                                0.0s3.9 MB/s eta 0:00:00                                    => [1/4] FROM docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c           56.4s                                                        => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c            0.1s                                                        => => sha256:d411270700143fa2683cc8264d9fa5d3279fd3b6afff62ae81ea2f9d070e390c 10.35kB / 10.35kB                               0.0s                                                        => => sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343 24.05MB / 24.05MB                               1.1s64.manylinux2014_x86_64.whl (26 kB)                     => => sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5 64.39MB / 64.39MB                               3.9ss, click, blinker, Werkzeug, Jinja2, importlib-metadata => => sha256:7aa279fb41dad2962d3c915aa6f6615134baa412ab5aafa9d4384dcaaa0af15d 2.32kB / 2.32kB                                 0.0s
+ => => sha256:3ea6eaad4f175bd42f39dae10098b1820ee522628ff04670b3ac8b89fe00c1c8 5.97kB / 5.97kB                                 0.0s
+ => => sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e 49.56MB / 49.56MB                               1.9s
+ => => sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32 211.27MB / 211.27MB                             9.9s
+ => => sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09 6.16MB / 6.16MB                                 2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555ba43d02b2511c508fa4c0a9b1975ffe20e                                      9.7s
+ => => sha256:cc48f13b5f0f44b2e298de83a94a99fe7abdfb3335fe9b7811b8f764abb1a4ac 18.06MB / 18.06MB                               3.7s
+ => => sha256:5a98c896c047f960c5fd29d44fa778899a68e7ebfb6a6a4f2a3fbf7baa902f6a 249B / 249B                                     4.3s
+ => => extracting sha256:a47cff7f31e941e78bf63ca19f0811b675283e2c00ddea10c57f78d93b2bc343                                      2.4s
+ => => extracting sha256:a173f2aee8e962ea19db1e418ae84a0c9f71480b51f768a19332dfa83d7722a5                                      9.7s
+ => => extracting sha256:01272fe8adbacc44afd2b92994b31c40a151f4324ca392050d9e8d580927dd32                                     27.2s
+ => => extracting sha256:cddc73e4e6c704bfa2325e53c32ddb3553c8fc3a91dab6c092bb353f82098b09                                   [+] Building 77.0s (9/9) FINISHED              docker:default
+ => [internal] load build definition from Dockerfile     0.1sf => => transferring dockerfile: 151B                     0.0s  => [internal] load metadata for docker.io/library/pyth  1.9s
+ => [internal] load .dockerignore                        0.1se => => transferring context: 2B                          0.0s  => [1/4] FROM docker.io/library/python:3.8@sha256:d41  56.4s
+ => => resolve docker.io/library/python:3.8@sha256:d411  0.1s  => => sha256:d411270700143fa2683cc82 10.35kB / 10.35kB  0.0s  => => sha256:a47cff7f31e941e78bf63ca 24.05MB / 24.05MB  1.1s
+ => => sha256:a173f2aee8e962ea19db1e4 64.39MB / 64.39MB  3.9s  => => sha256:7aa279fb41dad2962d3c915aa 2.32kB / 2.32kB  0.0s  => => sha256:3ea6eaad4f175bd42f39dae10 5.97kB / 5.97kB  0.0s
+ => => sha256:cdd62bf39133c498a16f7a7 49.56MB / 49.56MB  1.9s  => => sha256:01272fe8adbacc44afd2b 211.27MB / 211.27MB  9.9s  => => sha256:cddc73e4e6c704bfa2325e53c 6.16MB / 6.16MB  2.6s
+ => => extracting sha256:cdd62bf39133c498a16f7a7b1b6555  9.7s8 => => sha256:cc48f13b5f0f44b2e298de8 18.06MB / 18.06MB  3.7s  => => sha256:5a98c896c047f960c5fd29d44fa77 249B / 249B  4.3s
+ => => extracting sha256:a47cff7f31e941e78bf63ca19f0811  2.4s  => => extracting sha256:a173f2aee8e962ea19db1e418ae84a  9.7s  => => extracting sha256:01272fe8adbacc44afd2b92994b31  27.2s
+ => => extracting sha256:cddc73e4e6c704bfa2325e53c32ddb  1.0s  => => extracting sha256:cc48f13b5f0f44b2e298de83a94a99  2.8s  => => extracting sha256:5a98c896c047f960c5fd29d44fa778  0.0s
+ => [internal] load build context                        0.1s  => => transferring context: 1.18MB                      0.0s  => [2/4] RUN pip install flask                          7.9s
+ => [3/4] COPY . /opt/                                   0.1s  => [4/4] WORKDIR /opt                                   0.1s  => exporting to image                                  10.2s 
+ => => exporting layers                                 10.2s  => => writing image sha256:c89198ea43ce71faf6a51dd75eb  0.0s  => => naming to docker.io/library/webapp-rockets        0.0s 
+
+~ took 1m17s 
+root@controlplane ▶ docker images
+REPOSITORY                          TAG           IMAGE ID       CREATED          SIZE
+webapp-rockets                      latest        c89198ea43ce   22 seconds ago   1.01GB
+nginx                               latest        576306625d79   2 weeks ago      152MB
+mysql                               latest        245a6c909dc0   5 months ago     921MB
+alpine                              latest        9234e8fb04c4   5 months ago     8.31MB
+nginx                               <none>        2cd1d97f893f   5 months ago     192MB
+ubuntu                              latest        65ae7a6f3544   5 months ago     78.1MB
+redis                               latest        0378d73bea8b   5 months ago     128MB
+nginx                               alpine        d6adbc7fd47e   6 months ago     52.4MB
+postgres                            latest        8663c6099632   6 months ago     438MB
+nginx                               1.19-alpine   a64a6e03b055   4 years ago      22.6MB
+rotorocloud/webapp-mysql            latest        8f183a7f22c7   4 years ago      56.6MB
+rotorocloud/simple-webapp-rockets   latest        c8ce52347f19   5 years ago      52.6MB
+
+~ 
+root@controlplane ▶ docker run -d -p 30082:8080 --name webapp webapp-rockets
+b67e85b3ed4988712dc4a5911297dcf09c2ed3c0f4572b181a150e45882a7062
+
+~ 
+root@controlplane ▶ ^C
+
+~ 
+root@controlplane ✗ cd webapp-rockets
+
+~/webapp-rockets  🐽 docker-labs  🐍   
+root@controlplane ▶ vi Dockerfile
+
+~/webapp-rockets  🐽 docker-labs 🔧 1  🐍   took 3m57s 
+root@controlplane ▶ docker build -t webapp-rockets:lite .
+[+] Building 22.0s (9/9) FINISHED              docker:default
+ => [internal] load build definition from Dockerfile     0.0s
+ => => transferring dockerfile: 156B                     0.0s
+ => [internal] load metadata for docker.io/library/pyth  1.7s
+ => [internal] load .dockerignore                        0.0s
+ => => transferring context: 2B                          0.0s
+ => [1/4] FROM docker.io/library/python:3.8-slim@sha25  10.1s
+ => => resolve docker.io/library/python:3.8-slim@sha256  0.0s
+ => => sha256:1d52838af602b4b5a831beb 10.41kB / 10.41kB  0.0s
+ => => sha256:314bc2fb0714b7807bf5699c9 1.75kB / 1.75kB  0.0s
+ => => sha256:b5f62925bd0f63f48cc8acd5e 5.25kB / 5.25kB  0.0s
+ => => sha256:302e3ee498053a7b5332ac7 29.13MB / 29.13MB  1.6s
+ => => sha256:030d7bdc20a63e3d22192b292 3.51MB / 3.51MB  0.7s
+ => => sha256:a3f1dfe736c5f959143f23d 14.53MB / 14.53MB  1.2s
+ => => sha256:3971691a363796c39467aae4cdce6 248B / 248B  1.0s
+ => => extracting sha256:302e3ee498053a7b5332ac79e8efeb  4.8s
+ => => extracting sha256:030d7bdc20a63e3d22192b292d006a  0.5s
+ => => extracting sha256:a3f1dfe736c5f959143f23d75ab522  2.5s
+ => => extracting sha256:3971691a363796c39467aae4cdce6e  0.0s
+ => [internal] load build context                        0.1s
+ => => transferring context: 2.19kB                      0.0s
+ => [2/4] RUN pip install flask                          7.5s
+ => [3/4] COPY . /opt/                                   0.1s 
+ => [4/4] WORKDIR /opt                                   0.0s 
+ => exporting to image                                   2.5s 
+ => => exporting layers                                  2.5s 
+ => => writing image sha256:e72b1a3a23bdd4fdfbc6fbc1b8f  0.0s 
+ => => naming to docker.io/library/webapp-rockets:lite   0.0s 
+
+~/webapp-rockets  🐽 docker-labs 🔧 1  🐍   took 22s 
+root@controlplane ▶ docker run -d -p 30083:8080 --name webapp-lite webapp-rockets:lite
+e7471c53eded8534aa6f525046da865440b9a04d6f5630c75e655799f35cc603
+
+~/webapp-rockets  🐽 docker-labs 🔧 1  🐍   
+root@controlplane ▶ 
